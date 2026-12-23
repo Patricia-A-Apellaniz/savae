@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated publication."
+title: "SAVAE"
+type: software
+authors:
+  - family-names: "Apellániz"
+    given-names: "Patricia A."
+  - family-names: "Parras"
+    given-names: "Juan"
+repository-code: https://github.com/Patricia-A-Apellaniz/savae
+license: MIT
+preferred-citation:
+  type: article
+  title: "Leveraging the variational Bayes autoencoder for survival analysis"
+  authors:
+    - family-names: "Apellániz"
+      given-names: "Patricia A."
+    - family-names: "Parras"
+      given-names: "Juan"
+    - family-names: "Zazo"
+      given-names: "Santiago"
+  journal: "Scientific Reports"
+  year: 2024
+  doi: 10.1038/s41598-024-76047-z
+  volume: "14"
+  issue: "1"
