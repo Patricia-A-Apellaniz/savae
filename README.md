@@ -34,7 +34,7 @@ source .venv/bin/activate  # Linux/macOS; on Windows use .venv\\Scripts\\activat
 python -m pip install -r requirements.txt
 ```
 
-The supplied requirements specify versions or compatible version ranges for the main packages, rather than a fully locked environment. The original documentation specifies Python 3.8; check compatibility before selecting a newer interpreter. The commands below document the workflow; they are not a claim that the current environment has been independently tested.
+The supplied requirements specify versions or compatible version ranges for the main packages, rather than a fully locked environment. The original documentation specifies Python 3.8; check compatibility before selecting a newer interpreter. The complete experiment workflow has not been rerun in the audit.
 
 ## Running the experiments
 
@@ -91,3 +91,16 @@ The original software is distributed under the [MIT License](LICENSE). Third-par
 ## Contact
 
 Patricia A. Apellániz - [Research website](https://patricia-a-apellaniz.github.io/) - [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
+
+
+## Technical checks
+
+A CPU smoke test passed during the 23 December 2026 audit in a shared Python 3.8 environment (forward, censored survival loss and backpropagation). It uses generated fixtures, not the paper's datasets, and does not reproduce the published tables or verify the complete experiment protocol. The constraints file records observed package versions, not the original experimental environment or a complete dependency lock. To attempt the same check in a clean environment (Linux, with [uv](https://docs.astral.sh/uv/)):
+
+```bash
+uv venv --python 3.8 .venv
+uv pip install --python .venv/bin/python --torch-backend cpu -r requirements.txt -c constraints-audit.txt
+.venv/bin/python scripts/smoke_test.py
+```
+
+The standalone clean-environment installation has not yet been verified for this repository. Historical configurations, data and results remain unchanged.
