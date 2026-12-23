@@ -49,6 +49,22 @@ def plot_model_losses(train_loss, val_loss, fig_path, title, x_label='Epochs'):
 # ------------------------------------------------------------------------------------------------------
 #                               VALIDATION FUNCTIONS
 # ------------------------------------------------------------------------------------------------------
+def integrated_brier_score_compat(ev, time_grid):
+    """IPCW Brier integration preserving SciPy 1.10 simps even='avg'."""
+    from scipy.integrate import simpson, trapezoid
+
+    scores = ev.brier_score(time_grid).to_numpy()
+    if len(time_grid) == 2:
+        integral = trapezoid(scores, x=time_grid)
+    elif len(time_grid) % 2:
+        integral = simpson(scores, x=time_grid)
+    else:
+        first = simpson(scores[:-1], x=time_grid[:-1]) + trapezoid(scores[-2:], x=time_grid[-2:])
+        last = trapezoid(scores[:2], x=time_grid[:2]) + simpson(scores[1:], x=time_grid[1:])
+        integral = (first + last) / 2
+    return integral / (time_grid[-1] - time_grid[0])
+
+
 def obtain_c_index(surv_f, time, censor):
     # Evaluate using PyCox c-index
     ev = EvalSurv(surv_f, time.flatten(), censor.flatten(), censor_surv='km')
@@ -56,5 +72,6 @@ def obtain_c_index(surv_f, time, censor):
 
     # Obtain also ibs
     time_grid = np.linspace(time.min(), time.max(), 100)
-    ibs = ev.integrated_brier_score(time_grid)
+    ibs = integrated_brier_score_compat(ev, time_grid)
     return ci, ibs
+

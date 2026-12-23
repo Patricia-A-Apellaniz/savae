@@ -24,7 +24,6 @@ import torch
 np.random.seed(42)
 torch.manual_seed(42)
 torch.set_num_threads(1)
-
 from survival_analysis.savae import SAVAE
 params = dict(input_dim=2, feat_distributions=[('gaussian', 2)] * 2,
               hidden_size=8, latent_dim=2, dropout_prop=0.0, early_stop=False,
@@ -42,3 +41,27 @@ assert torch.isfinite(loss)
 loss.backward()
 assert any(p.grad is not None for p in model.parameters())
 print('Synthetic model forward, loss and backward: PASS')
+
+# Exercise the real model save/load methods with a synthetic checkpoint.
+import tempfile
+with tempfile.TemporaryDirectory() as checkpoint_dir:
+    checkpoint = Path(checkpoint_dir) / 'weights.pt'
+    model.save(checkpoint)
+    restored = type(model)(params)
+    restored.load(checkpoint)
+    for key, tensor in model.state_dict().items():
+        torch.testing.assert_close(restored.state_dict()[key], tensor, rtol=0, atol=0)
+print('Restricted weights-only checkpoint round-trip: PASS')
+
+
+# Actual IPCW evaluation on synthetic survival curves, including censoring.
+import pandas as pd
+from validation import obtain_c_index
+observed = np.arange(1., 9.)
+events = np.array([1, 0, 1, 1, 0, 1, 1, 1])
+grid = np.linspace(0, 8, 100)
+surv = pd.DataFrame(np.exp(-grid[:, None] / observed[None, :]), index=grid)
+ci, ibs = obtain_c_index(surv, observed, events)
+assert np.isfinite(ci) and 0 <= ci <= 1
+assert np.isfinite(ibs) and 0 <= ibs <= 1
+print('IPCW concordance and integrated Brier score: PASS')

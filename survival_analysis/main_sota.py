@@ -21,7 +21,7 @@ from tabulate import tabulate
 from data import split_cv_data
 from colorama import Fore, Style
 from pycox.evaluation import EvalSurv
-from validation import bern_conf_interval
+from validation import bern_conf_interval, integrated_brier_score_compat
 from pycox.models import CoxPH, DeepHitSingle
 from utils import run_args, create_output_dir, check_file
 
@@ -97,7 +97,7 @@ def train(args, df_train, df_test, get_target, x_train, y_train, x_test, y_test,
     ev = EvalSurv(surv, y_test[0], y_test[1], censor_surv='km')
     ci = ev.concordance_td()
     time_grid = np.linspace(y_test[0].min(), y_test[0].max() - 1, 1000)
-    ibs = ev.integrated_brier_score(time_grid)
+    ibs = integrated_brier_score_compat(ev, time_grid)
 
     # Obtain Confidence Intervals for CI results
     conf_int_ci = bern_conf_interval(len(y_test[0]), ci)
@@ -199,3 +199,4 @@ def main():
 # Press the green button in the gutter to run the script.
 if __name__ == '__main__':
     main()
+
