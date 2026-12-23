@@ -1,101 +1,93 @@
-<!-- ABOUT THE PROJECT -->
-## SAVAE
+<div align="center">
 
-Survival Analysis model based on Variational Autoencoders. 
+# SAVAE
 
-This repository provides:
-* Necessary scripts to train SAVAE and the state-of-the-art models (CoxPH, DeepSurv and Deephit) using [Pycox](https://github.com/havakv/pycox) package.
-* Pre-processed and ready-to-use datasets included.
-* Validation metrics (C-index and IBS) adapted from PyCox.
-* A script to generate result tables as presented in the paper.
-* Pre-trained models to save you training time.
+**Probabilistic deep survival analysis**
 
-For more details, see full paper [here](https://arxiv.org/abs/2312.14651).
+[![Paper](https://img.shields.io/badge/Paper-2024-24476e)](https://doi.org/10.1038/s41598-024-76047-z) [![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+<img src="docs/overview.svg" alt="SAVAE: conceptual workflow of the published method" width="100%">
 
-<!-- GETTING STARTED -->
-## Getting Started
-Follow these simple steps to make this project work on your local machine.
+[Paper](https://doi.org/10.1038/s41598-024-76047-z) · [Getting started](#getting-started) · [Data and reproducibility](#data-and-reproducibility) · [Citation](#citation)
 
-### Prerequisites
-You should have the following installed on your machine:
+</div>
 
-* Ubuntu
-* Python 3.8.0
-* Packages in requirements.txt
-  ```sh
-  pip install -r requirements.txt
-  ```
+## Overview
 
-### Installation
+A variational autoencoder for right-censored time-to-event data, with a survival-specific evidence lower bound and probabilistic modeling of covariates and event times. SAVAE is evaluated against CoxPH, DeepSurv and DeepHit using concordance and integrated Brier score.
 
-Download the repo manually (as a .zip file) or clone it using Git.
-   ```sh
-   git clone https://github.com/github_username/repo_name.git
-   ```
+### What's included
 
+- SAVAE and baseline training scripts using PyCox.
+- Preprocessed benchmark datasets, pretrained models and saved results as documented in the project.
+- Scripts to evaluate concordance, integrated Brier score and comparison tables.
 
-Already trained SAVAE and SOTA models and dictionaries with results can be found in /savae/survival_analysis/.
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+## Getting started
 
-<!-- USAGE EXAMPLES -->
-## Usage
+The original/current documented Python environment is **3.8**. The original documentation targets Ubuntu/Linux.
 
-You can specify different configurations or training parameters in utils.py for both SAVAE and State-Of-The-Art (SOTA) models. 
+```bash
+git clone https://github.com/Patricia-A-Apellaniz/savae.git
+cd savae
+python -m venv .venv
+source .venv/bin/activate  # Linux/macOS; on Windows use .venv\\Scripts\\activate
+python -m pip install -r requirements.txt
+```
 
-To preprocess data, run the following command:
-   ```sh
-   python survival_analysis/preprocess_data.py
-   ```
+The supplied requirements specify versions or compatible version ranges for the main packages, rather than a fully locked environment. The original documentation specifies Python 3.8; check compatibility before selecting a newer interpreter. The commands below document the workflow; they are not a claim that the current environment has been independently tested.
 
-To train/test SAVAE and show results, run the following command:
-   ```sh
-   python survival_analysis/main_savae.py
-   ```
-To train/test SOTA models and show results, run the following command:
-   ```sh
-   python survival_analysis/main_sota.py
-   ```
+## Running the experiments
 
-If you want to display comparison results between SAVAE and SOTA models, run the following command:
-   ```sh
-   python survival_analysis/results_display.py
-   ```
+Review the experiment configuration in `utils.py`. Prepared data are included according to the original repository documentation; preprocessing can be run with:
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+```bash
+python data_preprocessing/main_data_preprocessing.py
+```
 
+Train/evaluate and display the comparison:
 
+```bash
+python survival_analysis/main_savae.py
+python survival_analysis/main_sota.py
+python survival_analysis/results_display.py
+```
 
-[//]: # (<!-- LICENSE -->)
+The comparison script expects saved results for SAVAE and the selected baselines. Existing model artifacts and results are documented in the repository.
 
-[//]: # (## License)
+## Data and reproducibility
 
-[//]: # ()
-[//]: # (Distributed under the XXX License. See `LICENSE.txt` for more information.)
+Nine benchmarks: WHAS, SUPPORT, GBSG, FLCHAIN, NWTCO, METABRIC, PBC, STD and PNEUMON. The dataset sources and processing are described in the published article and `data_preprocessing/`. Some survival datasets are available via [PyCox](https://github.com/havakv/pycox); refer to the original dataset references for the others.
 
-[//]: # ()
-[//]: # (<p align="right">&#40;<a href="#readme-top">back to top</a>&#41;</p>)
+- Cite the original data providers as well as the publication. Public availability is not a blanket right to redistribute data or pretrained artifacts.
+- Dataset-specific licenses, consent conditions and access restrictions remain applicable. The repository software license does not override them.
+- Keep experiment configurations, random seeds, package versions and the Git commit used for a run (e.g. `git rev-parse HEAD`). Save the installed environment with `python -m pip freeze` after confirming the scripts work.
+- No paper-specific Git tag or archival software DOI has been established by this documentation update; cite the publication DOI and record the precise Git commit used. Existing saved models and results are provided where available. Treat regeneration and comparison against the published results as separate verification steps.
 
+Read the [open-access full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11490530/) or the [preprint](https://arxiv.org/abs/2312.14651).
 
+## Citation
 
-<!-- CONTACT -->
+Patricia A. Apellániz, Juan Parras, Santiago Zazo (2024). *Leveraging the variational Bayes autoencoder for survival analysis.* Scientific Reports, 14(1), 24567. [DOI: 10.1038/s41598-024-76047-z](https://doi.org/10.1038/s41598-024-76047-z).
+
+```bibtex
+@article{apellaniz2024savae,
+  title = {Leveraging the variational Bayes autoencoder for survival analysis},
+  author = {Apellániz, Patricia A. and Parras, Juan and Zazo, Santiago},
+  journal = {Scientific Reports},
+  year = {2024},
+  volume = {14},
+  number = {1},
+  pages = {24567},
+  doi = {10.1038/s41598-024-76047-z}
+}
+```
+
+Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
+
+## License
+
+The original software is distributed under the [MIT License](LICENSE). Third-party code, datasets and model artifacts remain subject to their own terms; see the data and reproducibility section.
+
 ## Contact
 
-Patricia A. Apellaniz - patricia.alonsod@upm.es
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-[//]: # (<!-- ACKNOWLEDGMENTS -->)
-
-[//]: # (## Acknowledgments)
-
-[//]: # ()
-[//]: # (* []&#40;&#41;)
-
-[//]: # (* []&#40;&#41;)
-
-[//]: # (* []&#40;&#41;)
-
-[//]: # (<p align="right">&#40;<a href="#readme-top">back to top</a>&#41;</p>)
-
+Patricia A. Apellániz · [Research website](https://patricia-a-apellaniz.github.io/) · [patricia.alonsod@upm.es](mailto:patricia.alonsod@upm.es)
